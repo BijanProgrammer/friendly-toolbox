@@ -86,9 +86,13 @@ const getPlaybackRate = ({ channelName, title }: VideoInfo) =>
 
 type Player = { video: string; channelName: string; title: string };
 
+const WATCH_CHANNEL_NAME = "ytd-video-owner-renderer #channel-name a";
+const WATCH_COLLABORATION =
+  "ytd-video-owner-renderer #upload-info yt-attributed-string a[role='button']";
+
 const WATCH_PLAYER: Player = {
   video: "#movie_player video",
-  channelName: "ytd-video-owner-renderer #channel-name a",
+  channelName: `${WATCH_CHANNEL_NAME}, ${WATCH_COLLABORATION}`,
   title: "ytd-watch-metadata h1",
 };
 
@@ -112,8 +116,19 @@ const getPlayerOfVideo = (video: HTMLVideoElement) =>
 const readText = (selector: string) =>
   document.querySelector(selector)?.textContent?.trim() ?? "";
 
+const readChannelName = (player: Player) => {
+  if (player !== WATCH_PLAYER) return readText(player.channelName);
+
+  const channelName = readText(WATCH_CHANNEL_NAME);
+  if (channelName) return channelName;
+
+  // The first text node names the uploader. The rest lists collaborators.
+  const collaboration = document.querySelector(WATCH_COLLABORATION);
+  return collaboration?.firstChild?.textContent?.trim() ?? "";
+};
+
 const readVideoInfo = (player: Player): VideoInfo => ({
-  channelName: readText(player.channelName),
+  channelName: readChannelName(player),
   title: readText(player.title),
 });
 
