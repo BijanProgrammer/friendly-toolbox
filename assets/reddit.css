@@ -1,0 +1,4 @@
+shreddit-ad-post,
+shreddit-ad-post + hr {
+  display: none !important;
+}
