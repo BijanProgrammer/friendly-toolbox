@@ -1,0 +1,5 @@
+[data-friendly-toolbox-gta] {
+  filter: blur(16px) !important;
+  clip-path: inset(0);
+  opacity: 0.4;
+}
