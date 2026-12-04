@@ -1,6 +1,7 @@
 import "@/assets/base.css";
 import "./style.css";
 import { WEBSITES } from "@/tools/websites";
+import { captureVideoTab } from "@/tools/video-downloader/tab-videos";
 
 const runTool = async (methodName: string) => {
   const [tab] = await browser.tabs.query({
@@ -41,7 +42,21 @@ const createWebsites = () => {
       const item = toolElement.querySelector("li")!;
       item.addEventListener("click", async () => {
         if ("page" in tool) {
-          await browser.tabs.create({ url: browser.runtime.getURL(tool.page) });
+          const url = new URL(browser.runtime.getURL(tool.page));
+          if (tool.includeActiveTab) {
+            const [tab] = await browser.tabs.query({
+              active: true,
+              currentWindow: true,
+            });
+            if (tab?.id !== undefined) {
+              url.searchParams.set("tab", String(tab.id));
+              if (tool.page === "/video-downloader.html") {
+                // Sample playback before Chrome backgrounds the source tab.
+                await captureVideoTab(tab.id).catch(() => undefined);
+              }
+            }
+          }
+          await browser.tabs.create({ url: url.href });
         } else {
           await runTool(tool.methodName);
         }

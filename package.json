@@ -22,8 +22,14 @@
   "author": "BijanProgrammer",
   "license": "MIT",
   "devDependencies": {
+    "@types/m3u8-parser": "^7.2.6",
     "prettier": "^3.4.2",
     "typescript": "^5.7.0",
     "wxt": "^0.20.0"
+  },
+  "dependencies": {
+    "@ffmpeg/core": "^0.12.10",
+    "@ffmpeg/ffmpeg": "^0.12.15",
+    "m3u8-parser": "^7.2.1"
   }
 }

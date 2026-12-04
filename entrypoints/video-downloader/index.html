@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Video Downloader</title>
+  </head>
+  <body>
+    <main>
+      <header class="page-header">
+        <h1>Video Downloader</h1>
+        <button id="scan" type="button" hidden>Scan tab again</button>
+      </header>
+      <p id="scan-status" role="status"></p>
+      <div class="download-status">
+        <p id="status" role="status"></p>
+        <button id="cancel" type="button" hidden>Cancel download</button>
+      </div>
+      <section id="detected" aria-labelledby="detected-heading" hidden>
+        <h2 id="detected-heading">Detected media</h2>
+        <div
+          class="table-scroll"
+          role="region"
+          aria-labelledby="detected-heading"
+          tabindex="0"
+        >
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Media</th>
+                <th scope="col">Length</th>
+                <th scope="col">Tracks</th>
+                <th scope="col">Quality</th>
+                <th scope="col">Filename</th>
+                <th scope="col">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="media-rows"></tbody>
+          </table>
+        </div>
+      </section>
+      <template id="media-row">
+        <tr>
+          <th scope="row">
+            <span class="media-title"></span>
+            <span class="media-context secondary"></span>
+          </th>
+          <td class="media-length"></td>
+          <td class="media-tracks"></td>
+          <td class="media-quality"></td>
+          <td>
+            <input class="media-filename" type="text" spellcheck="false" />
+          </td>
+          <td>
+            <div class="row-actions">
+              <button class="row-download primary" type="button">
+                Download
+              </button>
+              <button class="row-inspect" type="button" hidden>Inspect</button>
+            </div>
+            <span class="media-note secondary"></span>
+          </td>
+        </tr>
+      </template>
+      <details id="manual">
+        <summary>Download from a media URL</summary>
+        <form>
+          <label for="url">Media URL</label>
+          <input
+            id="url"
+            type="url"
+            required
+            placeholder="https://…"
+            spellcheck="false"
+          />
+          <label for="filename">File name</label>
+          <input
+            id="filename"
+            type="text"
+            placeholder="Use the media file name"
+          />
+          <label for="format">Source format</label>
+          <select id="format">
+            <option value="auto">Auto-detect</option>
+            <option value="hls">HLS playlist</option>
+          </select>
+          <p id="source-details" role="status"></p>
+          <div class="actions">
+            <button type="submit" class="primary">Download</button>
+            <button id="inspect" type="button" hidden>
+              Inspect tracks and quality
+            </button>
+          </div>
+        </form>
+      </details>
+    </main>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

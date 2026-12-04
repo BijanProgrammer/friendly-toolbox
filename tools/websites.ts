@@ -7,7 +7,7 @@ import type { PublicPath } from "wxt/browser";
 export type ToolInfo = {
   title: string;
   description: string;
-} & ({ methodName: string } | { page: PublicPath });
+} & ({ methodName: string } | { page: PublicPath; includeActiveTab?: boolean });
 
 export interface Website {
   title: string;
@@ -18,6 +18,13 @@ export const WEBSITES: Website[] = [
   {
     title: "General",
     tools: [
+      {
+        page: "/video-downloader.html",
+        includeActiveTab: true,
+        title: "Video Downloader",
+        description:
+          "Save a video from the current tab or a direct media link.",
+      },
       {
         methodName: "generalCopyThat",
         title: "Copy That",

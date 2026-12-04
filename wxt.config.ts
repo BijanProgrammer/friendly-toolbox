@@ -1,12 +1,39 @@
 import { defineConfig } from "wxt";
+import { resolve } from "node:path";
 
 export default defineConfig({
   // MV3 everywhere: Firefox MV2 ignores `world: "MAIN"` content scripts.
   manifestVersion: 3,
+  hooks: {
+    "build:publicAssets": ({ config }, files) => {
+      for (const name of ["ffmpeg-core.js", "ffmpeg-core.wasm"]) {
+        files.push({
+          absoluteSrc: resolve(
+            config.root,
+            "node_modules/@ffmpeg/core/dist/esm",
+            name,
+          ),
+          relativeDest: `video-downloader-assets/${name}`,
+        });
+      }
+    },
+  },
   manifest: ({ browser }) => ({
     name: "Friendly Toolbox",
-    permissions: ["activeTab", "tabs", "scripting", "storage"],
+    permissions: [
+      "activeTab",
+      "tabs",
+      "scripting",
+      "storage",
+      "downloads",
+      "webNavigation",
+    ],
     host_permissions: ["*://*.google.com/*"],
+    optional_host_permissions: ["http://*/*", "https://*/*"],
+    content_security_policy: {
+      extension_pages:
+        "script-src 'self' 'wasm-unsafe-eval'; object-src 'self';",
+    },
     commands: {
       "run-generalCopyThat": {
         description: "Run General's Copy That",
