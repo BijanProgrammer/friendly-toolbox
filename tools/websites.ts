@@ -1,4 +1,5 @@
 import type { PublicPath } from "wxt/browser";
+import { isGitLabChangesPage } from "./gitlab/reset-viewed-files";
 
 /**
  * Popup metadata. An entry either runs a tool on the page (implementations
@@ -7,6 +8,7 @@ import type { PublicPath } from "wxt/browser";
 export type ToolInfo = {
   title: string;
   description: string;
+  matchesUrl?: (url: URL) => boolean;
 } & ({ methodName: string } | { page: PublicPath; includeActiveTab?: boolean });
 
 export interface Website {
@@ -35,6 +37,17 @@ export const WEBSITES: Website[] = [
         methodName: "generalSmoothScroll",
         title: "Smooth Scroll",
         description: "Smoothly scrolls to the bottom of the page.",
+      },
+    ],
+  },
+  {
+    title: "GitLab",
+    tools: [
+      {
+        methodName: "gitlabResetViewedFiles",
+        title: "Reset GitLab Viewed Files",
+        description: "Clear the Viewed checkboxes for this merge request.",
+        matchesUrl: isGitLabChangesPage,
       },
     ],
   },

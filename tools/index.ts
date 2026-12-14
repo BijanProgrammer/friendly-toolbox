@@ -2,6 +2,7 @@ import { generalCopyThat } from "./general/copy-that";
 import { generalSmoothScroll } from "./general/smooth-scroll";
 import { generalLinkGrabber } from "./general/link-grabber";
 import { govWorkHard } from "./gov/work-hard";
+import { gitlabResetViewedFiles } from "./gitlab/reset-viewed-files";
 import { gptFlip } from "./gpt/flip";
 import { freelancingWordpless } from "./freelancing/wordpless";
 import { linkedinConnector } from "./linkedin/connector";
@@ -20,6 +21,7 @@ export const tools: Record<string, Tool> = {
   generalCopyThat,
   generalSmoothScroll,
   govWorkHard,
+  gitlabResetViewedFiles,
   gptFlip,
   linkedinConnector,
   snappfoodImageVisibler,

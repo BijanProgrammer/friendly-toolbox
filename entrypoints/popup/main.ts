@@ -18,7 +18,12 @@ const runTool = async (methodName: string) => {
   }
 };
 
-const createWebsites = () => {
+const createWebsites = async () => {
+  const [activeTab] = await browser.tabs.query({
+    active: true,
+    currentWindow: true,
+  });
+  const activeUrl = activeTab?.url ? new URL(activeTab.url) : undefined;
   const websiteTemplate =
     document.querySelector<HTMLTemplateElement>("#website-template")!;
   const toolTemplate =
@@ -35,6 +40,10 @@ const createWebsites = () => {
     const toolsListElement = websiteElement.querySelector("ul")!;
 
     for (const tool of website.tools) {
+      if (tool.matchesUrl && (!activeUrl || !tool.matchesUrl(activeUrl))) {
+        continue;
+      }
+
       const toolElement = toolTemplate.content.cloneNode(
         true,
       ) as DocumentFragment;
@@ -69,7 +78,9 @@ const createWebsites = () => {
       toolsListElement.appendChild(toolElement);
     }
 
-    mainElement.appendChild(websiteElement);
+    if (toolsListElement.childElementCount > 0) {
+      mainElement.appendChild(websiteElement);
+    }
   }
 };
 
