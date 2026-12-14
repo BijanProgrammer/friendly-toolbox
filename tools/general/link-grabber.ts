@@ -230,15 +230,20 @@ export const generalLinkGrabber = () => {
   };
 
   document.addEventListener("keydown", (e) => {
-    if (e.key.toLowerCase() === ACTIVATION_KEY && !isTyping(e)) {
+    const { key } = e;
+    if (typeof key !== "string") return;
+
+    if (key.toLowerCase() === ACTIVATION_KEY && !isTyping(e)) {
       isKeyDown = true;
-    } else if (e.key === "Escape") {
+    } else if (key === "Escape") {
       cancel();
     }
   });
 
-  document.addEventListener("keyup", (e) => {
-    if (e.key.toLowerCase() === ACTIVATION_KEY) isKeyDown = false;
+  document.addEventListener("keyup", ({ key }) => {
+    if (typeof key === "string" && key.toLowerCase() === ACTIVATION_KEY) {
+      isKeyDown = false;
+    }
   });
 
   window.addEventListener("blur", () => {
