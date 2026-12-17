@@ -109,6 +109,13 @@ export const WEBSITES: Website[] = [
           "When google show you the sorry page, you can use this tool to navigate to the video's url.",
       },
       {
+        methodName: "youtubeNotificationCollector",
+        title: "Notification Collector",
+        description:
+          "Scroll through your notifications and download them as JSON without duplicates. Keep the bell menu open until the download starts.",
+        matchesUrl: (url) => url.origin === "https://www.youtube.com",
+      },
+      {
         methodName: "youtubeSaver",
         title: "Saver",
         description:
