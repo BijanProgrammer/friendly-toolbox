@@ -96,10 +96,12 @@ const WATCH_PLAYER: Player = {
   title: "ytd-watch-metadata h1",
 };
 
+const ACTIVE_REEL =
+  ":is(ytd-reel-video-renderer, ytd-reel-video-renderer-cow):has(#shorts-player)";
 const SHORTS_PLAYER: Player = {
   video: "#shorts-player video",
-  channelName: "ytd-reel-video-renderer yt-reel-channel-bar-view-model a",
-  title: "ytd-reel-video-renderer yt-shorts-video-title-view-model h1",
+  channelName: `${ACTIVE_REEL} yt-reel-channel-bar-view-model a`,
+  title: `${ACTIVE_REEL} yt-shorts-video-title-view-model h1`,
 };
 
 // Both players stay in the page once created, so pick by the current page.
