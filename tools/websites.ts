@@ -21,6 +21,12 @@ export const WEBSITES: Website[] = [
     title: "General",
     tools: [
       {
+        methodName: "reactInspector",
+        title: "React Inspector",
+        description:
+          "Toggle with Ctrl+Shift+X (Cmd+Shift+X on Mac). Left and Right switch panes. Up and Down select files or components. Click or press Enter to open the selected source. Esc exits.",
+      },
+      {
         page: "/video-downloader.html",
         includeActiveTab: true,
         title: "Video Downloader",

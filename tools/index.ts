@@ -1,3 +1,4 @@
+import { reactInspector } from "./general/react-inspector";
 import { generalCopyThat } from "./general/copy-that";
 import { generalSmoothScroll } from "./general/smooth-scroll";
 import { generalLinkGrabber } from "./general/link-grabber";
@@ -19,6 +20,7 @@ type Tool = () => void | Promise<void>;
 
 /** Tools triggered by the popup or a keyboard shortcut. */
 export const tools: Record<string, Tool> = {
+  reactInspector,
   generalCopyThat,
   generalSmoothScroll,
   govWorkHard,

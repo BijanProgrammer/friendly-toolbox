@@ -49,6 +49,28 @@ const createWebsites = async () => {
       ) as DocumentFragment;
 
       const item = toolElement.querySelector("li")!;
+      if ("methodName" in tool && tool.methodName === "reactInspector") {
+        const settings = document.createElement("div");
+        settings.className = "inspector-settings";
+        settings.addEventListener("click", (event) => event.stopPropagation());
+        const editor = document.createElement("select");
+        editor.setAttribute("aria-label", "Open React source in");
+        editor.add(new Option("VS Code", "vscode"));
+        editor.add(new Option("WebStorm", "webstorm"));
+        const folder = document.createElement("input");
+        folder.placeholder = "Project folder (optional)";
+        folder.setAttribute("aria-label", "Local project folder for this site");
+        const key = `reactFolder:${activeUrl?.origin}`;
+        const saved = await browser.storage.local.get(["reactEditor", key]);
+        if (saved.reactEditor === "webstorm") editor.value = "webstorm";
+        folder.value = String(saved[key] ?? "");
+        editor.onchange = () =>
+          void browser.storage.local.set({ reactEditor: editor.value });
+        folder.oninput = () =>
+          void browser.storage.local.set({ [key]: folder.value.trim() });
+        settings.append(editor, folder);
+        item.append(settings);
+      }
       item.addEventListener("click", async () => {
         if ("page" in tool) {
           const url = new URL(browser.runtime.getURL(tool.page));

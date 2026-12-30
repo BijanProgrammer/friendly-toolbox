@@ -1,3 +1,23 @@
+.inspector-settings {
+  display: flex;
+  gap: 0.75rem;
+  cursor: default;
+
+  input,
+  select {
+    background: var(--color-main-background);
+    color: inherit;
+    border: 1px solid var(--color-scrollbar-thumb--hover);
+    border-radius: 4px;
+    padding: 0.6rem;
+  }
+
+  input {
+    flex: 1;
+    min-width: 0;
+  }
+}
+
 /* MAIN */
 body {
   background-color: var(--color-body-background);
