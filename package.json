@@ -12,8 +12,13 @@
     "zip": "wxt zip",
     "zip:firefox": "wxt zip -b firefox",
     "compile": "tsc --noEmit",
-    "format": "prettier --write .",
-    "postinstall": "wxt prepare"
+    "postinstall": "wxt prepare",
+    "format": "cs format",
+    "format:check": "cs format --check",
+    "lint": "cs lint",
+    "lint:fix": "cs lint --fix",
+    "check": "cs check",
+    "prepare": "cs hooks"
   },
   "keywords": [
     "automation",
@@ -22,8 +27,8 @@
   "author": "BijanProgrammer",
   "license": "MIT",
   "devDependencies": {
+    "@codective/standards": "^0.0.1",
     "@types/m3u8-parser": "^7.2.6",
-    "prettier": "^3.4.2",
     "typescript": "^5.7.0",
     "wxt": "^0.20.0"
   },

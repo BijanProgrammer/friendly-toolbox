@@ -1,7 +1,9 @@
 import { defineConfig } from "wxt";
+
 import { resolve } from "node:path";
 
 export default defineConfig({
+  srcDir: "src",
   // MV3 everywhere: Firefox MV2 ignores `world: "MAIN"` content scripts.
   manifestVersion: 3,
   hooks: {

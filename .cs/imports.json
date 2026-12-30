@@ -1,0 +1,104 @@
+{
+  "extends": [
+    "@codective/standards/biome/base"
+  ],
+  "assist": {
+    "actions": {
+      "source": {
+        "organizeImports": {
+          "level": "on",
+          "options": {
+            "sortBareImports": true,
+            "groups": [
+              {
+                "kind": "bare",
+                "source": [
+                  "**",
+                  "!:STYLE:",
+                  "!@/styles/**"
+                ]
+              },
+              ":BLANK_LINE:",
+              [
+                "react",
+                "react/**",
+                "react-dom",
+                "react-dom/**",
+                "!:STYLE:"
+              ],
+              ":BLANK_LINE:",
+              [
+                "next",
+                "next/**",
+                "!:STYLE:"
+              ],
+              ":BLANK_LINE:",
+              [
+                "wxt",
+                "wxt/**",
+                "!:STYLE:"
+              ],
+              ":BLANK_LINE:",
+              [
+                "@ffmpeg",
+                "@ffmpeg/**",
+                "!:STYLE:"
+              ],
+              ":BLANK_LINE:",
+              [
+                "@jridgewell",
+                "@jridgewell/**",
+                "!:STYLE:"
+              ],
+              ":BLANK_LINE:",
+              [
+                "m3u8-parser",
+                "m3u8-parser/**",
+                "!:STYLE:"
+              ],
+              ":BLANK_LINE:",
+              [
+                ":NODE:",
+                ":PACKAGE_WITH_PROTOCOL:",
+                ":PACKAGE:",
+                "!:STYLE:"
+              ],
+              ":BLANK_LINE:",
+              [
+                "@/assets/**",
+                "!:STYLE:"
+              ],
+              ":BLANK_LINE:",
+              [
+                "@/tools/**",
+                "!:STYLE:"
+              ],
+              ":BLANK_LINE:",
+              [
+                "@/utils/**",
+                "!:STYLE:"
+              ],
+              ":BLANK_LINE:",
+              [
+                ":ALIAS:",
+                "!:STYLE:",
+                "!@/styles/**"
+              ],
+              ":BLANK_LINE:",
+              [
+                "**",
+                "!:STYLE:",
+                "!@/styles/**"
+              ],
+              ":BLANK_LINE:",
+              [
+                ":STYLE:",
+                "@/styles/**"
+              ]
+            ]
+          }
+        }
+      }
+    }
+  }
+}
