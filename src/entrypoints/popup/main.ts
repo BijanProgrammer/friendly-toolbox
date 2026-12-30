@@ -1,6 +1,8 @@
 import { captureVideoTab } from "@/tools/video-downloader/tab-videos";
 import { WEBSITES } from "@/tools/websites";
 
+import { requireElement } from "@/utils/dom";
+
 import "@/assets/base.css";
 import "./style.css";
 
@@ -28,19 +30,18 @@ const createWebsites = async () => {
   });
   const activeUrl = activeTab?.url ? new URL(activeTab.url) : undefined;
   const websiteTemplate =
-    document.querySelector<HTMLTemplateElement>("#website-template")!;
-  const toolTemplate =
-    document.querySelector<HTMLTemplateElement>("#tool-template")!;
-  const mainElement = document.querySelector("main")!;
+    requireElement<HTMLTemplateElement>("#website-template");
+  const toolTemplate = requireElement<HTMLTemplateElement>("#tool-template");
+  const mainElement = requireElement("main");
 
   for (const website of WEBSITES) {
     const websiteElement = websiteTemplate.content.cloneNode(
       true,
     ) as DocumentFragment;
 
-    websiteElement.querySelector("h2")!.textContent = website.title;
+    requireElement("h2", websiteElement).textContent = website.title;
 
-    const toolsListElement = websiteElement.querySelector("ul")!;
+    const toolsListElement = requireElement("ul", websiteElement);
 
     for (const tool of website.tools) {
       if (tool.matchesUrl && (!activeUrl || !tool.matchesUrl(activeUrl))) {
@@ -51,7 +52,7 @@ const createWebsites = async () => {
         true,
       ) as DocumentFragment;
 
-      const item = toolElement.querySelector("li")!;
+      const item = requireElement("li", toolElement);
       if ("methodName" in tool && tool.methodName === "reactInspector") {
         const settings = document.createElement("div");
         settings.className = "inspector-settings";
@@ -99,8 +100,8 @@ const createWebsites = async () => {
         window.close();
       });
 
-      toolElement.querySelector("h3")!.textContent = tool.title;
-      toolElement.querySelector("p")!.textContent = tool.description;
+      requireElement("h3", toolElement).textContent = tool.title;
+      requireElement("p", toolElement).textContent = tool.description;
 
       toolsListElement.appendChild(toolElement);
     }

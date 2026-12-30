@@ -10,6 +10,7 @@
 .project-list-item /* parscoders.com */ {
   a:visited,
   a:visited * {
+    /* biome-ignore lint/complexity/noImportantStyles: Override the host page stylesheet. */
     color: hsl(10deg 100% 70%) !important;
   }
 }

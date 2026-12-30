@@ -18,28 +18,29 @@ import {
   scanVideoTab,
 } from "@/tools/video-downloader/tab-videos";
 
+import { requireElement } from "@/utils/dom";
+
 import "@/assets/base.css";
 import "./style.css";
 
-const form = document.querySelector("form")!;
-const urlInput = document.querySelector<HTMLInputElement>("#url")!;
-const filenameInput = document.querySelector<HTMLInputElement>("#filename")!;
-const formatInput = document.querySelector<HTMLSelectElement>("#format")!;
-const detected = document.querySelector<HTMLElement>("#detected")!;
-const scan = document.querySelector<HTMLButtonElement>("#scan")!;
-const inspect = document.querySelector<HTMLButtonElement>("#inspect")!;
-const cancel = document.querySelector<HTMLButtonElement>("#cancel")!;
-const submit = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
-const status = document.querySelector("#status")!;
-const scanStatus = document.querySelector("#scan-status")!;
-const sourceDetails = document.querySelector("#source-details")!;
+const form = requireElement("form");
+const urlInput = requireElement<HTMLInputElement>("#url");
+const filenameInput = requireElement<HTMLInputElement>("#filename");
+const formatInput = requireElement<HTMLSelectElement>("#format");
+const detected = requireElement<HTMLElement>("#detected");
+const scan = requireElement<HTMLButtonElement>("#scan");
+const inspect = requireElement<HTMLButtonElement>("#inspect");
+const cancel = requireElement<HTMLButtonElement>("#cancel");
+const submit = requireElement<HTMLButtonElement>('button[type="submit"]', form);
+const status = requireElement("#status");
+const scanStatus = requireElement("#scan-status");
+const sourceDetails = requireElement("#source-details");
 const tabParam = new URLSearchParams(location.search).get("tab");
 const tabId = tabParam && /^\d+$/.test(tabParam) ? Number(tabParam) : undefined;
 
-const manual = document.querySelector<HTMLDetailsElement>("#manual")!;
-const rowsBody =
-  document.querySelector<HTMLTableSectionElement>("#media-rows")!;
-const rowTemplate = document.querySelector<HTMLTemplateElement>("#media-row")!;
+const manual = requireElement<HTMLDetailsElement>("#manual");
+const rowsBody = requireElement<HTMLTableSectionElement>("#media-rows");
+const rowTemplate = requireElement<HTMLTemplateElement>("#media-row");
 let download: AbortController | undefined;
 let inspection: AbortController | undefined;
 let backgroundInspection: AbortController | undefined;
@@ -136,19 +137,23 @@ function suggestedName(media: Media, details: MediaDetails) {
 }
 
 function createRow(key: string, choice: Choice, customName = "") {
-  const element = rowTemplate.content.firstElementChild!.cloneNode(
+  const element = requireElement("tr", rowTemplate.content).cloneNode(
     true,
   ) as HTMLTableRowElement;
-  const title = element.querySelector(".media-title")!;
-  const length = element.querySelector(".media-length")!;
-  const tracks = element.querySelector(".media-tracks")!;
-  const quality = element.querySelector(".media-quality")!;
-  const input = element.querySelector<HTMLInputElement>(".media-filename")!;
-  const downloadButton =
-    element.querySelector<HTMLButtonElement>(".row-download")!;
-  const inspectButton =
-    element.querySelector<HTMLButtonElement>(".row-inspect")!;
-  const note = element.querySelector(".media-note")!;
+  const title = requireElement(".media-title", element);
+  const length = requireElement(".media-length", element);
+  const tracks = requireElement(".media-tracks", element);
+  const quality = requireElement(".media-quality", element);
+  const input = requireElement<HTMLInputElement>(".media-filename", element);
+  const downloadButton = requireElement<HTMLButtonElement>(
+    ".row-download",
+    element,
+  );
+  const inspectButton = requireElement<HTMLButtonElement>(
+    ".row-inspect",
+    element,
+  );
+  const note = requireElement(".media-note", element);
   const stream = choice.state === "Stream";
   const label = `${stream ? "Stream " : "#"}${choice.number} · ${choice.label}`;
   const media = source(choice.url ?? "", false, choice);
@@ -161,7 +166,7 @@ function createRow(key: string, choice: Choice, customName = "") {
         : "");
   let inspectionNote = "";
   title.textContent = label;
-  element.querySelector(".media-context")!.textContent = [
+  requireElement(".media-context", element).textContent = [
     choice.context,
     stream ? undefined : choice.state,
     choice.format === "hls"

@@ -183,9 +183,9 @@ async function readPart(
   received: (bytes: number) => void,
 ): Promise<Uint8Array> {
   let fullFile = part.range && fullFiles.get(part.url);
-  let response: Response | undefined;
+  let bytes: ArrayBuffer;
   if (!fullFile) {
-    response = await fetchMedia(part.url, signal, part.range);
+    const response = await fetchMedia(part.url, signal, part.range);
     if (part.range && response.status === 200) {
       fullFile = fullFiles.get(part.url);
       if (fullFile) {
@@ -197,11 +197,13 @@ async function readPart(
         });
         fullFiles.set(part.url, fullFile);
       }
+      bytes = await fullFile;
+    } else {
+      bytes = await response.arrayBuffer();
+      received(bytes.byteLength);
     }
-  }
-  const bytes = await (fullFile || response!.arrayBuffer());
-  if (!fullFile) {
-    received(bytes.byteLength);
+  } else {
+    bytes = await fullFile;
   }
   if (!part.range) {
     return new Uint8Array(bytes);

@@ -97,8 +97,11 @@ export const generalLinkGrabber = () => {
   // Selection rectangle in client (viewport) coordinates. The start point
   // moves along with the scroller so the box grows while scrolling.
   const getClientRect = (): Rect => {
-    const sx = startPoint!.x - (scroller!.scrollLeft - startScroll.x);
-    const sy = startPoint!.y - (scroller!.scrollTop - startScroll.y);
+    if (!startPoint || !scroller) {
+      throw new Error("Cannot measure an inactive selection");
+    }
+    const sx = startPoint.x - (scroller.scrollLeft - startScroll.x);
+    const sy = startPoint.y - (scroller.scrollTop - startScroll.y);
     return {
       left: Math.min(sx, mousePoint.x),
       right: Math.max(sx, mousePoint.x),

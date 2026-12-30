@@ -51,7 +51,7 @@ export default defineBackground(() => {
 });
 
 async function goDuckGo(tabId: number, url?: string, incognito?: boolean) {
-  if (!incognito || !url || !url.startsWith("https://www.google.com/sorry")) {
+  if (!incognito || !url?.startsWith("https://www.google.com/sorry")) {
     return;
   }
 

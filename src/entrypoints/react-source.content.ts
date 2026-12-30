@@ -134,7 +134,10 @@ function renderedBounds(root: Fiber, hovered: Element) {
     bottom = -Infinity;
   let containsPointer = false;
   while (pending.length) {
-    const fiber = pending.pop()!;
+    const fiber = pending.pop();
+    if (!fiber) {
+      break;
+    }
     if (fiber.sibling) {
       pending.push(fiber.sibling);
     }
@@ -168,7 +171,10 @@ function renderedChildren(owner: Fiber, hovered: Element) {
   const rows = [];
   const pending = owner.child ? [owner.child] : [];
   while (pending.length) {
-    const fiber = pending.pop()!;
+    const fiber = pending.pop();
+    if (!fiber) {
+      break;
+    }
     if (fiber.sibling) {
       pending.push(fiber.sibling);
     }

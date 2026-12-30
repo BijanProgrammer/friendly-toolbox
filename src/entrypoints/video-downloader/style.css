@@ -187,10 +187,6 @@ button {
   cursor: pointer;
 }
 
-button:not(:disabled):hover {
-  filter: brightness(1.18);
-}
-
 button.primary {
   background-color: var(--color-primary);
 }
@@ -199,6 +195,10 @@ button:disabled {
   opacity: 55%;
 
   cursor: default;
+}
+
+button:not(:disabled):hover {
+  filter: brightness(1.18);
 }
 
 #scan-status,
@@ -229,5 +229,5 @@ button:disabled {
 }
 
 [hidden] {
-  display: none !important;
+  display: none;
 }

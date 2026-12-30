@@ -14,8 +14,9 @@ const readChannel = (card: HTMLElement): string => {
       'a[href*="/@"], a[href*="/channel/"]',
     ),
   ].find((a) => a.textContent?.trim());
-  if (channelLink) {
-    return channelLink.textContent!.trim();
+  const channelName = channelLink?.textContent?.trim();
+  if (channelName) {
+    return channelName;
   }
 
   // Cards on a channel page don't name the channel; the page URL does.

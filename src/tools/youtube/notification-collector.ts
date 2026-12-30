@@ -1,4 +1,4 @@
-import { sleep } from "@/utils/dom";
+import { renderedText, sleep } from "@/utils/dom";
 
 const collectEvent = "friendly-toolbox:collect-youtube-notifications";
 const notificationSelector = "ytd-notification-renderer";
@@ -105,12 +105,14 @@ const collectNotifications = async () => {
       for (const row of rows) {
         const data = row.data;
         const id = data?.notificationId;
+        const messageElement = row.querySelector<HTMLElement>("#message");
+        const timeElement = row.querySelector<HTMLElement>("#sent-time");
         const message =
-          row.querySelector<HTMLElement>("#message")?.innerText?.trim() ||
+          (messageElement && renderedText(messageElement).trim()) ||
           data?.shortMessage?.runs?.map((run) => run.text).join("") ||
-          row.innerText.trim();
+          renderedText(row).trim();
         const sentTime =
-          row.querySelector<HTMLElement>("#sent-time")?.innerText?.trim() ||
+          (timeElement && renderedText(timeElement).trim()) ||
           data?.sentTimeText?.simpleText;
         const url = row.querySelector<HTMLAnchorElement>("a[href]")?.href;
         if (!id && !message && !url) {

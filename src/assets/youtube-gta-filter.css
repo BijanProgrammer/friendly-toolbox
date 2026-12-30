@@ -1,6 +1,7 @@
 [data-friendly-toolbox-gta] {
   opacity: 40%;
 
+  /* biome-ignore lint/complexity/noImportantStyles: Override the host page stylesheet. */
   filter: blur(16px) !important;
 
   clip-path: inset(0);

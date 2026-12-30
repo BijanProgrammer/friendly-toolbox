@@ -1,4 +1,4 @@
-import { sleep, waitForElementToExist } from "@/utils/dom";
+import { renderedText, sleep, waitForElementToExist } from "@/utils/dom";
 
 const OFFSETS: Record<string, number> = {
   ArrowUp: 1,
@@ -17,7 +17,7 @@ const changePlaybackRate = async (playbackRate: number) => {
 };
 
 const initializePlaybackRate = async (element: HTMLElement) => {
-  const channelName = element.innerText;
+  const channelName = renderedText(element);
 
   await changePlaybackRate(
     CHANNELS_THAT_SHOULD_HAVE_CUSTOM_PLAYBACK_RATE.get(channelName) ?? 1,

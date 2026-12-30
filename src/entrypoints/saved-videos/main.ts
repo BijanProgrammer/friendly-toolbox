@@ -1,14 +1,14 @@
+import { requireElement } from "@/utils/dom";
 import { type SavedVideo, savedVideos } from "@/utils/saved-videos";
 
 import "@/assets/base.css";
 import "./style.css";
 
-const listElement = document.querySelector("ul")!;
-const emptyElement = document.querySelector<HTMLElement>(".empty")!;
-const exportButton = document.querySelector<HTMLButtonElement>(".export")!;
-const clearButton = document.querySelector<HTMLButtonElement>(".clear")!;
-const videoTemplate =
-  document.querySelector<HTMLTemplateElement>("#video-template")!;
+const listElement = requireElement("ul");
+const emptyElement = requireElement<HTMLElement>(".empty");
+const exportButton = requireElement<HTMLButtonElement>(".export");
+const clearButton = requireElement<HTMLButtonElement>(".clear");
+const videoTemplate = requireElement<HTMLTemplateElement>("#video-template");
 
 let videos: SavedVideo[] = [];
 
@@ -20,10 +20,10 @@ const render = (value: SavedVideo[]) => {
   listElement.replaceChildren(
     ...videos.map((video) => {
       const element = videoTemplate.content.cloneNode(true) as DocumentFragment;
-      element.querySelector("a")!.href = video.href;
-      element.querySelector("img")!.src = video.image;
-      element.querySelector("h2")!.textContent = video.title;
-      element.querySelector("p")!.textContent = video.channel;
+      requireElement("a", element).href = video.href;
+      requireElement("img", element).src = video.image;
+      requireElement("h2", element).textContent = video.title;
+      requireElement("p", element).textContent = video.channel;
       return element;
     }),
   );

@@ -1,3 +1,5 @@
+import { renderedText } from "@/utils/dom";
+
 let activeElement: HTMLElement | null = null;
 let activeElementOriginalBoxShadow: string | null = null;
 
@@ -49,7 +51,7 @@ const clickHandler = async (e: MouseEvent) => {
   try {
     const element = activeElement as HTMLInputElement | null;
     if (element) {
-      await copyText(element.value || element.innerText);
+      await copyText(element.value || renderedText(element));
       restoreActiveElement();
     }
   } catch (error) {

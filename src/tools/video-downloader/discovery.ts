@@ -188,7 +188,8 @@ export function createVideoScanner(
         label: mediaName(url) || "Media playlist",
       });
       if (streams.size > 100) {
-        streams.delete(streams.keys().next().value!);
+        const [oldest] = streams.keys();
+        streams.delete(oldest);
       }
     }
   }
@@ -262,9 +263,11 @@ export function createVideoScanner(
     if (unresolved.length === 1 && candidates.size === 1) {
       const [video] = unresolved;
       const [stream] = candidates.values();
-      const usesBlob = (
-        players[video.order!] as HTMLMediaElement
-      ).currentSrc.startsWith("blob:");
+      const player =
+        video.order === undefined ? undefined : players[video.order];
+      const usesBlob =
+        player instanceof HTMLMediaElement &&
+        player.currentSrc.startsWith("blob:");
       if (
         stream === quera ||
         (videos.length === 1 && usesBlob && video.state !== "Ready")
